@@ -1,0 +1,119 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 50px;
+  
+}
+#scoreboard {
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+#game-board {
+  display: grid;
+  grid-template-columns: repeat(3, 220px);
+  grid-gap: 5px;
+  justify-content: center;
+  margin-bottom: 20px;
+  user-select: none;
+}
+
+.cell {
+  width: 220px;
+  height: 220px;
+  background-color: #cedbec;
+  font-size: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 10%;
+  user-select: none;
+  transition: background-color 0.3s ease;
+  position: relative;      /* нужно для псевдоэлемента победы */
+  z-index: 1; 
+}
+.cell.show {
+  animation: appear 0.3s ease forwards;
+}
+
+/* Подсветка пустой клетки при наведении */
+.cell:empty:hover {
+  background-color: #acc9f0;
+}
+.cell:not(.filled):hover::after {
+  content: attr(data-hint);      /* берём X или O из data-атрибута */
+  position: absolute;
+  font-size: 180px;
+  color: #87afe4;     /* полупрозрачный */
+  pointer-events: none;          /* чтобы клик проходил сквозь */
+}
+
+
+@keyframes appear {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.cell.winner {
+  background-color: #639fec; /* подсветка победной линии */
+  animation: pulse 1.5s ease-in-out 1;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); background-color: #639fec; box-shadow: 0 0 5px #639fec; }
+  50%  { transform: scale(1.1); background-color: #639fec; box-shadow: 0 0 20px #639fec; }
+  100% { transform: scale(1); background-color: #639fec; box-shadow: 0 0 5px #639fec; }
+}
+#restart,
+#resetScore {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin: 5px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background-color: #4a80d6;
+  color: white;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#restart:hover,
+#resetScore:hover {
+  background-color: #3460a5;
+}
+
+#restart:active,
+#resetScore:active {
+  transform: scale(0.95);
+}
+
+#tit {
+  font-weight: black !important;
+  text-transform: uppercase !important;
+}
+#pvpBtn, #pveBtn {
+  padding: 8px 14px;
+  margin-right: 6px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background-color: #4a80d6;
+  color: #fff;
+}
+#pvpBtn.active, #pveBtn.active {
+  background-color: #2e5fb0;
+}
+#pvpBtn:hover, #pveBtn:hover {
+  background-color: #3460a5;
+}
+#aiDifficulty {
+  margin-left:8px;
+  padding:4px;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-tac-toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 id="tit">Tic-tac-toe</h1>
+
+  <div id="scoreboard">
+    <span>X: <span id="scoreX">0</span></span> |
+    <span>O: <span id="scoreO">0</span></span>
+  </div>
+  <button id="resetScore">Reset Scores</button>
+  <!-- Режим и сложность -->
+<div id="controls" style="margin-bottom:12px;">
+  <button id="pvpBtn">PvP</button>
+  <button id="pveBtn">PvE</button>
+
+  <!-- выбор сложности только для PvE -->
+  <label for="aiDifficulty" style="margin-left:12px;">AI:</label>
+  <select id="aiDifficulty">
+    <option value="random">Random</option>
+    <option value="minimax">Minimax</option>
+  </select>
+</div>
+  <!-- Игровое поле -->
+  <div id="game-board">
+    <div class="cell" data-index="0"></div>
+    <div class="cell" data-index="1"></div>
+    <div class="cell" data-index="2"></div>
+    <div class="cell" data-index="3"></div>
+    <div class="cell" data-index="4"></div>
+    <div class="cell" data-index="5"></div>
+    <div class="cell" data-index="6"></div>
+    <div class="cell" data-index="7"></div>
+    <div class="cell" data-index="8"></div>
+  </div>
+
+  <!-- Информация о ходе -->
+  <div id="info">Stroke: X</div>
+
+  <!-- Кнопка перезапуска -->
+  <button id="restart">Restart the game</button>
+
+  <script src="main.js"></script>
+</body>
+</html>
